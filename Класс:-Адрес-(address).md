@@ -1,7 +1,5 @@
 ## API
 
-### Общие
-
 ```http request
 POST /api/v1/address/[ type | method | count | set | get | list ]
 ```
