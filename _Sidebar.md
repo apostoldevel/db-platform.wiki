@@ -2,6 +2,6 @@
 
 * [**Система**](https://github.com/ufocomp/db-platform/wiki/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0)
 * [**Архитектура**](https://github.com/ufocomp/db-platform/wiki/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0)
-* [**Платформа**](https://github.com/ufocomp/db-platform/wiki/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0)
+* [**Платформа**](https://github.com/ufocomp/db-platform/wiki/%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0)
 * **API**
     - Общие параметры запроса для списка
