@@ -24,3 +24,16 @@ label | STRING |  | **Необязательный**. Метка.
 description | STRING |  | **Необязательный**. Описание.
 
 ### Формат ответа
+
+Поле | Тип | Описание
+------------ | ------------ | ------------
+scheduler | NUMERIC | Идентификатор планировщика.
+schedulercode | STRING | Код планировщика.
+schedulername | STRING | Наименование планировщика.
+datestart | TIMESTAMP | Дата старта.
+datestop | TIMESTAMP | Дата остановки.
+period | INTERVAL | Период для повторяющихся задач.
+daterun | TIMESTAMP | Дата запуска.
+program | NUMERIC | Идентификатор программы.
+programcode | STRING | Код программы.
+programname | STRING | Наименование программы.
