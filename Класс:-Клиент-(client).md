@@ -4,7 +4,7 @@
 ```http request
 POST /api/v1/client/[ type | method | count | set | get | list ]
 ```
-[Общие конечные точки](https://github.com/ufocomp/db-platform/wiki/%D0%9A%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5-%D1%82%D0%BE%D1%87%D0%BA%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BE%D0%B2)
+[Конечные точки классов](https://github.com/ufocomp/db-platform/wiki/%D0%9A%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5-%D1%82%D0%BE%D1%87%D0%BA%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BE%D0%B2)
 
 #### Параметры запроса
 
@@ -36,3 +36,21 @@ middle | STRING | **Рекомендуемый**. Отчество
 **Формат `phone`:** произвольный.
 **Формат `email`:** произвольный.
 **Формат `info`:** произвольный.
+
+**Формат ответа:**
+
+Поле | Тип | Описание
+------------ | ------------ | ------------
+code | STRING | Код клиента.
+userId | NUMERIC | Идентификатор учётной записи клиента.
+fullname | STRING | Полное наименование компании/Ф.И.О.
+shortname | STRING | Краткое наименование компании.
+lastname | STRING | Фамилия.
+firstname | STRING | Имя.
+middlename | STRING | Отчество.
+phone | JSON | Справочник телефонов.
+email | JSON | Электронные адреса.
+info | JSON | Дополнительная информация.
+locale | NUMERIC | Идентификатор локали.
+localecode | STRING | Код локали.
+localename | STRING | Наименование локали.
