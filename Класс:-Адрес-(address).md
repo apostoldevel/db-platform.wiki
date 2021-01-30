@@ -28,6 +28,24 @@ structure | STRING |  | **Рекомендуемый**. Строение.
 apartment | STRING |  | **Рекомендуемый**. Квартира.
 address | STRING |  | **Рекомендуемый**. Полный адрес в виде строки.
 
+**Формат ответа:**
+
+Поле | Тип | Описание
+------------ | ------------ | ------------
+code | STRING | Код КЛАДР (ФФ СС РРР ГГГ ППП УУУУ).
+index | STRING | Почтовый индекс.
+country | STRING | Страна.
+region | STRING | Регион.
+district | STRING | Район.
+city | STRING | Город.
+settlement | STRING | Населённый пункт.
+street | STRING | Улица.
+house | STRING | Дом.
+building | STRING | Корпус.
+structure | STRING | Строение.
+apartment | STRING | Квартира.
+address | STRING | Полный адрес.
+
 ### Адрес в виде строки
 
 ```http request
