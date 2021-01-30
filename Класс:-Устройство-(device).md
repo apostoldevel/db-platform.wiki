@@ -1,4 +1,4 @@
-Класс подсистемы [Планировщик заданий](https://github.com/ufocomp/process-TaskScheduler).
+Класс подсистемы [Потоковый сервер (Streaming server)](https://github.com/ufocomp/process-StreamServer).
 
 ## API
 
