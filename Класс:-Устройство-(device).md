@@ -63,3 +63,13 @@ iccid | STRING |  | **Необязательный**. Integrated circuit card id
 imsi | STRING |  | **Необязательный**. International Mobile Subscriber Identity (IMSI) — международный идентификатор мобильного абонента (индивидуальный номер абонента).
 label | STRING |  | **Необязательный**. Метка.
 description | STRING |  | **Необязательный**. Описание.
+
+## Пример
+
+```http request
+POST /api/v1/device/init HTTP/1.1
+Host: localhost:8080
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.[сокращено для краткости].NorYsi-Ht826HUFCEArVZ60_dEUmYiJYXubnTyweIMg
+
+{"client": "d4ffc046-8744-42d4-8681-a716a286fdbf", "serial": "5473ea9064ca1635", "address": "fswEDpi8SZujdHCDbHaA5B:APA91bH35tNgAiKMBLMjBn29oro7Hf_d[сокращено для краткости]-Q0x963EMpF-"}
+```
