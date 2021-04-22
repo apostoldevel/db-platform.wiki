@@ -3,7 +3,7 @@
 ## API
 
 ```http request
-POST /api/v1/device/[ type | method | count | set | get | list ]
+POST /api/v1/device/[ type | method | count | set | get | list | init ]
 ```
 [Общие конечные точки](https://github.com/ufocomp/db-platform/wiki/%D0%9A%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5-%D1%82%D0%BE%D1%87%D0%BA%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BE%D0%B2)
 
@@ -13,11 +13,11 @@ POST /api/v1/device/[ type | method | count | set | get | list ]
 
 Имя | Тип | Значение | Описание
 ------------ | ------------ | ------------ |------------
-id | NUMERIC |  | **Обязательный** для действия _изменить_. Идентификатор объекта.
-parent | NUMERIC |  | **Необязательный**. Идентификатор объекта родителя.
+id | UUID |  | **Обязательный** для действия _изменить_. Идентификатор объекта.
+parent | UUID |  | **Необязательный**. Идентификатор объекта родителя.
 type | STRING |  | **Обязательный**. Код типа.
-model | NUMERIC |  | **Обязательный**. Модель.
-client | NUMERIC |  | **Обязательный**. Клиент.
+model | UUID |  | **Обязательный**. Модель.
+client | UUID |  | **Обязательный**. Клиент.
 identity | STRING |  | **Желательный**. Строковый идентификатор устройства.
 version | STRING |  | **Необязательный**. Версия.
 serial | STRING |  | **Желательный**. Серийный номер.
@@ -31,8 +31,8 @@ description | STRING |  | **Необязательный**. Описание.
 
 Поле | Тип | Описание
 ------------ | ------------ | ------------
-model | NUMERIC | Идентификатор модели.
-client | NUMERIC | Идентификатор клиента.
+model | UUID | Идентификатор модели.
+client | UUID | Идентификатор клиента.
 identity | STRING | Строковый идентификатор.
 version | STRING | Версия.
 serial | STRING | Серийный номер.
