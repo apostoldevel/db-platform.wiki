@@ -45,7 +45,7 @@ imsi | STRING | International Mobile Subscriber Identity (IMSI) — междун
 ```http request
 POST /api/v1/device/init
 ```
-Связывает устройство с мобильный приложением для отправки Push сообщений через (Firebase Cloud Messaging)[https://firebase.google.com/docs/cloud-messaging].
+Связывает устройство с мобильный приложением для отправки Push сообщений через [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging).
 
 **Параметры запроса:**
 
