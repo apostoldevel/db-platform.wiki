@@ -39,3 +39,27 @@ serial | STRING | Серийный номер.
 address | STRING | Сетевой адрес.
 iccid | STRING | Integrated circuit card identifier (ICCID) — уникальный серийный номер SIM-карты.
 imsi | STRING | International Mobile Subscriber Identity (IMSI) — международный идентификатор мобильного абонента (индивидуальный номер абонента).
+
+### Инициализация
+
+```http request
+POST /api/v1/device/init
+```
+Связывает устройство с мобильный приложением для отправки Push сообщений через (Firebase Cloud Messaging)[https://firebase.google.com/docs/cloud-messaging].
+
+**Параметры запроса:**
+
+Имя | Тип | Значение | Описание
+------------ | ------------ | ------------ |------------
+parent | UUID |  | **Необязательный**. Идентификатор объекта родителя.
+type | STRING |  | **Необязательный**. Код типа.
+model | STRING |  | **Необязательный**. Код модели устройства из справочника моделей.
+client | UUID |  | **Обязательный**. Клиент.
+identity | STRING |  | **Вариативный**. Строковый идентификатор устройства. Обязательный если не указан серийный номер.
+version | STRING |  | **Необязательный**. Версия.
+serial | STRING |  | **Вариативный**. Серийный номер. Обязательный если не указан идентификатор устройства.
+address | STRING |  | **Обязательный**. Сетевой адрес. Для FCM - это токен регистрации.
+iccid | STRING |  | **Необязательный**. Integrated circuit card identifier (ICCID) — уникальный серийный номер SIM-карты.
+imsi | STRING |  | **Необязательный**. International Mobile Subscriber Identity (IMSI) — международный идентификатор мобильного абонента (индивидуальный номер абонента).
+label | STRING |  | **Необязательный**. Метка.
+description | STRING |  | **Необязательный**. Описание.
