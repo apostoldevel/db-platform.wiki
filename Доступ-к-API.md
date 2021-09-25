@@ -11,7 +11,7 @@ Authorization: Bearer <access_token>
 
 **Маркера доступа** - это `JSON Web Token` [RFC 7519](https://tools.ietf.org/html/rfc7519). 
 
-Выдается он [сервером авторизации](https://github.com/ufocomp/module-AuthServer), роль которого выполняет сама же система.
+Выдается он [сервером авторизации](https://github.com/apostoldevel/module-AuthServer), роль которого выполняет сама же система.
 
 Пример запроса:
 * **http request:**
