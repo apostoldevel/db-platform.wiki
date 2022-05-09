@@ -4,7 +4,7 @@
 
 * Программная платформа подходит для веб-приложений (Single Page Application, [SPA](https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5)) и мобильных приложений.
 
-Для взаимодействия с серверной частью используется OpenAPI через [Swagger UI](https://github.com/swagger-api/swagger-ui).
+REST API серверной части описано с помощью [спецификации OpenAPI](https://github.com/OAI/OpenAPI-Specification) и доступно через [Swagger UI](https://github.com/swagger-api/swagger-ui).
 
 Пример: [https://ocpp-css.ru/docs/](https://ocpp-css.ru/docs/)
 
