@@ -64,8 +64,11 @@ REST API серверной части описано с помощью [спе�
 
 # Реализованные проекты
 
-- https://ocpp-css.com (http://ocpp-css.ru)
-- https://ship-safety.ru
-- https://plugme.ru
-- https://fenomy.com
-- https://testnet.bitdeals.org
+Реализованные на **Апостол CRM** проекты:
+
+* [OCPP CSS](http://ocpp-css.ru) (Центральная система в виде сервиса для зарядных станций)
+* [Ship Safety ERP](https://ship-safety.ru) (ERP-система для организации производственной деятельности судоходных компаний)
+* [PlugMe](https://plugme.ru) (CRM-система для зарядных станций и владельцев электромобилей)
+* [DEBT Master](https://debt-master.ru) (Система для автоматизации взыскания долгов)
+* [BitDeals](https://testnet.bitdeals.org/info/about) (Сервис обработки биткоин-платежей)
+* [Fenomy](https://fenomy.com) (Экосистема персональной и коммерческой безопасности)
