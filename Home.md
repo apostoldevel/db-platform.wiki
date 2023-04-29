@@ -64,7 +64,7 @@ REST API серверной части описано с помощью [спе�
 
 # Реализованные проекты
 
-- https://ocpp-css.ru
+- https://ocpp-css.com (http://ocpp-css.ru)
 - https://ship-safety.ru
 - https://plugme.ru
 - https://fenomy.com
