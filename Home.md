@@ -68,4 +68,4 @@ REST API серверной части описано с помощью [спе�
 - https://ship-safety.ru
 - https://plugme.ru
 - https://fenomy.com
-- https://bitdeals.privatedns.org/ru/about/
+- https://testnet.bitdeals.org/ru/about/
