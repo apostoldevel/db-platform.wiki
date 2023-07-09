@@ -6,7 +6,9 @@
 
 REST API серверной части описано с помощью [спецификации OpenAPI](https://github.com/OAI/OpenAPI-Specification) и доступно через [Swagger UI](https://github.com/swagger-api/swagger-ui).
 
-Пример: [https://ocpp-css.com/docs/](https://ocpp-css.com/docs/)
+Примеры:
+ - [CopyFrog API](https://copyfrog.ai/docs/)
+ - [OCPP CSS API](https://ocpp-css.com/docs/)
 
 Опционально серверная часть может быть предоставлена с модулем администрирования в виде веб-приложения.
 
