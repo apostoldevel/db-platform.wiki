@@ -16,7 +16,7 @@ Authorization: Basic Y2xpZW50X2lkOnNlY3JldF9pZAo=
 
 grant_type=password&username=test&password=test_pass&scope=http%3A%2F%2Flocalhost:8080&access_type=offline
 ```
-В ответе будет маркер доступа (token).
+В ответе будет маркер доступа (`access_token`).
 
 ВАЖНО: Маркер доступа будет сохранён также и в Cookie.
 
