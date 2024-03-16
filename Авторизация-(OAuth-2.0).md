@@ -1,6 +1,6 @@
 За авторизацию в системе отвечает [сервер авторизации](https://github.com/apostoldevel/module-AuthServer). Результатом успешной авторизации будет получение маркера доступа.
 
-**Маркер доступа** необходим для выполнения [запросов к API](https://github.com/apostoldevel/db-platform/wiki/%D0%94%D0%BE%D1%81%D1%82%D1%83%D0%BF-%D0%BA-API).
+**Маркер доступа** необходим для получения [доступа к API](https://github.com/apostoldevel/db-platform/wiki/%D0%94%D0%BE%D1%81%D1%82%D1%83%D0%BF-%D0%BA-API).
 
 Авторизация возможна несколькими способами один из них - авторизация с использованием [учётных данных пользователя](https://github.com/apostoldevel/module-AuthServer?tab=readme-ov-file#%D1%83%D1%87%D1%91%D1%82%D0%BD%D1%8B%D0%B5-%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%B2%D0%BB%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C%D1%86%D0%B0-%D1%80%D0%B5%D1%81%D1%83%D1%80%D1%81%D0%B0) системы.
 
