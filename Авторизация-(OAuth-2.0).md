@@ -18,7 +18,7 @@ grant_type=password&username=test&password=test_pass&scope=http%3A%2F%2Flocalhos
 ```
 В ответе будет маркер доступа (`access_token`).
 
-ВАЖНО: Маркер доступа будет сохранён также и в Cookie.
+**ВАЖНО**: Маркер доступа будет сохранён также и в Cookie.
 
 Пример ответа:
 ```json
