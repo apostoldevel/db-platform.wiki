@@ -1,106 +1,130 @@
 # PostgreSQL Framework for Backend Development
 
-**PostgreSQL Framework for backend development** — это платформа для создания современных и надёжных серверных решений на базе **PostgreSQL**.
+**PostgreSQL Framework for backend development** is a platform for building modern, reliable server solutions based on **PostgreSQL**.
 
-_Система_ превращает СУБД PostgreSQL в полноценный backend: от ядра данных и бизнес-логики до REST API и интеграции с внешними сервисами.
-
----
-
-## Что даёт платформа
-
-- **Готовый backend как конечный продукт**  
-  Конечным результатом разработки на платформе является полностью готовая к эксплуатации серверная часть автоматизированной информационной системы.
-
-- **Быстрый старт для веб и мобильных приложений**  
-  Платформа идеально подходит для:
-  - веб-приложений (Single Page Application, [SPA](https://ru.wikipedia.org/wiki/%D0%9E%D0%B4%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5)),
-  - мобильных приложений,
-  - интеграции с внешними системами и сервисами.
-
-- **Прозрачный и документированный REST API**  
-  REST API серверной части описан с помощью [спецификации OpenAPI](https://github.com/OAI/OpenAPI-Specification) и доступен через [Swagger UI](https://github.com/swagger-api/swagger-ui).  
-  Это упрощает интеграцию, генерацию клиентских SDK и ускоряет работу фронтенд-команд.
-
-  Пример публичной документации:
-  - [OCPP CSS API](https://ocpp-css.com/docs/)
-
-- **Опциональный модуль администрирования**  
-  По желанию серверная часть может быть дополнена модулем администрирования в виде веб-приложения, что позволяет оперативно управлять конфигурацией, данными и пользователями.
+The _System_ turns PostgreSQL into a full-fledged backend: from the data core and business logic to REST API and external service integration.
 
 ---
 
-## С чего начать
+## What the Platform Provides
 
-### Введение
+- **Production-ready backend**
+  The end result of developing on the platform is a fully operational server-side automated information system.
 
-* [**Система**](https://github.com/apostoldevel/db-platform/wiki/%D0%A1%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) — общая концепция и принципы работы  
-* [**Серверное приложение**](https://github.com/apostoldevel/db-platform/wiki/%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B5-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5) — транспортный уровень и точки входа  
-* [**Архитектура**](https://github.com/apostoldevel/db-platform/wiki/%D0%90%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%B0) — как устроено взаимодействие компонентов  
-* [**Документооборот**](https://github.com/apostoldevel/db-platform/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82) — работа с документами и процессами  
-* [**Отчёты**](https://github.com/apostoldevel/db-platform/wiki/%D0%9E%D1%82%D1%87%D1%91%D1%82%D1%8B) — построение отчётности и аналитики  
+- **Quick start for web and mobile applications**
+  The platform is ideal for:
+  - Web applications (Single Page Application, [SPA](https://en.wikipedia.org/wiki/Single-page_application))
+  - Mobile applications
+  - Integration with external systems and services
 
-### Общее
+- **Transparent and documented REST API**
+  The server-side REST API is described using the [OpenAPI specification](https://github.com/OAI/OpenAPI-Specification) and accessible via [Swagger UI](https://github.com/swagger-api/swagger-ui), simplifying integration, client SDK generation, and frontend team workflows.
 
-* [**Знакомство с API**](https://github.com/apostoldevel/db-platform/wiki/%D0%97%D0%BD%D0%B0%D0%BA%D0%BE%D0%BC%D1%81%D1%82%D0%B2%D0%BE-%D1%81-API) — базовые принципы работы  
-* [**Доступ к API**](https://github.com/apostoldevel/db-platform/wiki/%D0%94%D0%BE%D1%81%D1%82%D1%83%D0%BF-%D0%BA-API) — токены, авторизация, права  
-* [**Динамический метод**](https://github.com/apostoldevel/db-platform/wiki/%D0%94%D0%B8%D0%BD%D0%B0%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9-%D0%BC%D0%B5%D1%82%D0%BE%D0%B4) — универсальный вызов методов  
-* [**Параметры запроса для списка**](https://github.com/apostoldevel/db-platform/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B-%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81%D0%B0-%D0%B4%D0%BB%D1%8F-%D1%81%D0%BF%D0%B8%D1%81%D0%BA%D0%B0) — фильтрация, сортировка, пагинация  
-
----
-
-## API
-
-_Система_ предоставляет богатый набор готовых API для типовых задач корпоративных приложений:
-
-* [**Подключение**](https://github.com/apostoldevel/db-platform/wiki/%D0%9F%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5)  
-* [**Регистрация**](https://github.com/apostoldevel/db-platform/wiki/%D0%A0%D0%B5%D0%B3%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F)  
-* [**Авторизация**](https://github.com/apostoldevel/db-platform/wiki/%D0%90%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F-(OAuth-2.0))  
-* [**Вход в систему**](https://github.com/apostoldevel/db-platform/wiki/%D0%92%D1%85%D0%BE%D0%B4-%D0%B2-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%83)  
-* [**Выход из системы**](https://github.com/apostoldevel/db-platform/wiki/%D0%92%D1%8B%D1%85%D0%BE%D0%B4-%D0%B8%D0%B7-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B)  
-* [**Журнал событий**](https://github.com/apostoldevel/db-platform/wiki/%D0%96%D1%83%D1%80%D0%BD%D0%B0%D0%BB-%D1%81%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9)  
-* [**Восстановление пароля**](https://github.com/apostoldevel/db-platform/wiki/%D0%92%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D1%8F)  
-* [**Текущие параметры**](https://github.com/apostoldevel/db-platform/wiki/%D0%A2%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D0%B5-%D0%BF%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B)  
-* [**Сессия**](https://github.com/apostoldevel/db-platform/wiki/%D0%A1%D0%B5%D1%81%D1%81%D0%B8%D1%8F)  
-* [**Локализация**](https://github.com/apostoldevel/db-platform/wiki/%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F)  
-* [**Извещение**](https://github.com/apostoldevel/db-platform/wiki/%D0%98%D0%B7%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D0%B5)  
-* [**Комментарий**](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BE%D0%BC%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%80%D0%B8%D0%B9)  
-* [**Уведомления**](https://github.com/apostoldevel/db-platform/wiki/%D0%A3%D0%B2%D0%B5%D0%B4%D0%BE%D0%BC%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F)  
-* [**Коды подтверждения**](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BE%D0%B4%D1%8B-%D0%BF%D0%BE%D0%B4%D1%82%D0%B2%D0%B5%D1%80%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D1%8F)  
-* [**Реестр**](https://github.com/apostoldevel/db-platform/wiki/%D0%A0%D0%B5%D0%B5%D1%81%D1%82%D1%80)  
-* [**Ресурс**](https://github.com/apostoldevel/db-platform/wiki/%D0%A0%D0%B5%D1%81%D1%83%D1%80%D1%81)  
-* [**КЛАДР**](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%9B%D0%90%D0%94%D0%A0)  
-
-**Конечные точки:**
-
-* [**Документооборота**](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5-%D1%82%D0%BE%D1%87%D0%BA%D0%B8-%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%BE%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D0%B0)  
-* [**Объекта**](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5-%D1%82%D0%BE%D1%87%D0%BA%D0%B8-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0)  
-  * [**Адрес**](https://github.com/apostoldevel/db-platform/wiki/%D0%90%D0%B4%D1%80%D0%B5%D1%81-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0)  
-  * [**Геолокация**](https://github.com/apostoldevel/db-platform/wiki/%D0%93%D0%B5%D0%BE%D0%BB%D0%BE%D0%BA%D0%B0%D1%86%D0%B8%D1%8F-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0)  
-  * [**Группы**](https://github.com/apostoldevel/db-platform/wiki/%D0%93%D1%80%D1%83%D0%BF%D0%BF%D1%8B-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0)  
-  * [**Данные**](https://github.com/apostoldevel/db-platform/wiki/%D0%94%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0)  
-  * [**Файл**](https://github.com/apostoldevel/db-platform/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D1%8B-%D0%BE%D0%B1%D1%8A%D0%B5%D0%BA%D1%82%D0%B0)  
-* [**Классов**](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5-%D1%82%D0%BE%D1%87%D0%BA%D0%B8-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BE%D0%B2)  
-  * [Адрес (address)](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81:-%D0%90%D0%B4%D1%80%D0%B5%D1%81-(address))  
-  * [Задanie (job)](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81:-%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-(job))  
-  * [Клиент (client)](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81:-%D0%9A%D0%BB%D0%B8%D0%B5%D0%BD%D1%82-(client))  
-  * [Сообщение (message)](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81:-%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5-(message))  
-  * [Устройство (device)](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%81:-%D0%A3%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%BE-(device))  
-* [Аутентификация (authenticate)](https://github.com/apostoldevel/db-platform/wiki/%D0%90%D1%83%D1%82%D0%B5%D0%BD%D1%82%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F)  
-* [Авторизация (authorize)](https://github.com/apostoldevel/db-platform/wiki/%D0%90%D0%B2%D1%82%D0%BE%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F)  
-* [Кто я? (whoami)](https://github.com/apostoldevel/db-platform/wiki/%D0%9A%D1%82%D0%BE-%D1%8F%3F)  
+- **Optional administration module**
+  The server part can be supplemented with a web-based administration module for managing configuration, data, and users.
 
 ---
 
-## Реализованные проекты
+## Getting Started
 
-Решения на базе **Апостол CRM** и _Системы_ уже используются в реальных продуктах:
+### Concepts
 
-* [Ship Safety ERP](https://ship-safety.ru) — автоматизированная ERP-система управления безопасностью для судоходных компаний;  
-* [CopyFrog](https://copyfrog.ai) — платформа на базе ИИ для создания уникальных изображений, рекламных текстов, видеокреативов и маркетинговых описаний;  
-* [Talking to AI](https://t.me/TalkingToAIBot) — чат-бот в Telegram для общения с искусственным интеллектом;  
-* [OCPP CSS](http://ocpp-css.ru) — облачная SaaS-платформа для управления зарядными станциями для электромобилей;  
-* [PlugMe](https://plugme.ru) — система управления зарядными станциями / Charging Station Management System (CSMS);  
-* [DEBT-Master](https://debt-master.ru) — система автоматизации работы с дебиторской задолженностью потребителей за коммунальные услуги;  
-* [BitDeals](https://testnet.bitdeals.org/info/about) — система арбитража для сделок с использованием криптовалюты BTC.  
+* [**System**](01-System) — General concepts and operating principles
+* [**Server Application**](03-Server-Application) — Transport layer and entry points
+* [**Architecture**](02-Architecture) — How components interact
+* [**Workflow**](04-Workflow) — Working with documents and processes
+* [**Reports**](05-Reports) — Building reports and analytics
 
-Эти проекты демонстрируют, что платформа подходит как для отраслевых B2B‑решений, так и для массовых онлайн‑сервисов и продуктов на базе искусственного интеллекта.
+### API Guide
+
+* [**API Introduction**](10-API-Introduction) — Basic principles
+* [**API Access**](11-API-Access) — Tokens, authorization, permissions
+* [**Dynamic Methods**](12-Dynamic-Methods) — Universal method invocation
+* [**Query Parameters**](13-Query-Parameters) — Filtering, sorting, pagination
+
+---
+
+## API Reference
+
+The _System_ provides a rich set of ready-made APIs for typical enterprise application tasks:
+
+### Authentication & Session
+
+* [**Connection**](20-Connection) — Connectivity test (ping, time)
+* [**Registration**](21-Registration) — User sign-up
+* [**Authorization (OAuth 2.0)**](22-Authorization-OAuth2) — Token management
+* [**Sign In**](23-Sign-In) — User login
+* [**Sign Out**](24-Sign-Out) — User logout
+* [**Password Recovery**](25-Password-Recovery) — Multi-step password reset
+* [**Verification Codes**](26-Verification-Codes) — Email/phone verification
+* [**Authentication**](27-Authentication) — Session authentication
+* [**Authorization**](28-Authorization) — Session authorization check
+* [**Who Am I?**](29-Who-Am-I) — Current user profile
+
+### Core Services
+
+* [**Current Parameters**](30-Current-Parameters) — Query session settings
+* [**Session**](31-Session) — Session parameter management
+* [**Locale**](32-Locale) — Language selection
+* [**Resource**](33-Resource) — Multilingual resource tree
+* [**Registry**](34-Registry) — Hierarchical key-value storage
+* [**Event Log**](35-Event-Log) — System event logging
+* [**Notice**](36-Notice) — User notifications
+* [**Comment**](37-Comment) — Hierarchical comments
+* [**Notification**](38-Notification) — Real-time change notifications
+* [**KLADR**](39-KLADR) — Russian address classifier
+
+### Object & Workflow Endpoints
+
+* [**Workflow Endpoints**](40-Workflow-Endpoints) — Entity, class, action, state, method
+* [**Object Endpoints**](41-Object-Endpoints) — Generic object CRUD
+  * [Object Groups](42-Object-Groups) — Grouping objects
+  * [Object Links](43-Object-Links) — Object relationships
+  * [Object Files](44-Object-Files) — File attachments
+  * [Object Data](45-Object-Data) — Arbitrary data storage
+  * [Object Address](46-Object-Address) — Postal addresses
+  * [Object Geolocation](47-Object-Geolocation) — GPS coordinates
+* [**Class Endpoints**](48-Class-Endpoints) — Per-class REST patterns
+
+---
+
+## Internals & Developer Guide
+
+### Schema & Internals
+
+* [**Schema Overview**](60-Schema-Overview) — Database schemas, users, two-layer architecture
+* [**Database Tables**](61-Database-Tables) — Complete table reference by module
+* [**Function Reference**](62-Function-Reference) — Naming conventions and patterns
+* [**Entity System Internals**](63-Entity-System-Internals) — Object hierarchy and lifecycle
+* [**Access Control**](64-Access-Control) — Three-layer permission system (ACU/AMU/AOU)
+* [**Observer (Pub/Sub)**](65-Observer-PubSub) — Publisher/listener event system
+
+### Configuration Developer Guide
+
+* [**Configuration Guide**](70-Configuration-Guide) — Creating a new Configuration
+* [**Creating an Entity**](71-Creating-Entity) — Step-by-step entity tutorial
+* [**Creating a Document**](72-Creating-Document) — Document class tutorial
+* [**Creating a Reference**](73-Creating-Reference) — Reference class tutorial
+* [**Workflow Customization**](74-Workflow-Customization) — Custom states, methods, transitions
+* [**REST Endpoint Guide**](75-REST-Endpoint-Guide) — Writing REST dispatchers
+* [**Event Handler Guide**](76-Event-Handler-Guide) — Writing event handlers
+
+### Operations
+
+* [**Installation**](80-Installation) — Database setup and management
+
+---
+
+## Projects Built on the Platform
+
+Solutions based on the Platform are already in production:
+
+* [Ship Safety ERP](https://ship-safety.ru) — Automated ERP system for maritime safety management
+* [CopyFrog](https://copyfrog.ai) — AI-powered platform for generating images, ad copy, and marketing content
+* [Talking to AI](https://t.me/TalkingToAIBot) — Telegram chatbot for AI conversations
+* [OCPP CSS](http://ocpp-css.ru) — Cloud SaaS platform for EV charging station management
+* [PlugMe](https://plugme.ru) — Charging Station Management System (CSMS)
+* [DEBT-Master](https://debt-master.ru) — Utility debt collection automation system
+* [BitDeals](https://testnet.bitdeals.org/info/about) — BTC cryptocurrency arbitration system
+
+These projects demonstrate that the platform is suitable for both industry-specific B2B solutions and mass-market online services and AI-based products.
