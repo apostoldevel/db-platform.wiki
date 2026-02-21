@@ -58,6 +58,8 @@ The **File Server** is used for retrieving object files via a direct URL link, w
 
 [Detailed documentation is available at this link.](https://github.com/apostoldevel/module-PGFetch)
 
+[Article on GitHub](https://github.com/apostoldevel/apostol/blob/master/doc/ARTICLE.md)
+
 [Article on Habr (Russian)](https://habr.com/ru/articles/767442/)
 
 ## Postgres File
