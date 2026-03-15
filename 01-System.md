@@ -37,7 +37,7 @@ This allows a unified PostgreSQL technology stack to serve as a complete backend
 
 ## Platform Module Loading Order
 
-The platform consists of 25 modules loaded in strict dependency order:
+The platform consists of 26 modules loaded in strict dependency order:
 
 | # | Module | Purpose |
 |---|--------|---------|
@@ -48,24 +48,25 @@ The platform consists of 25 modules loaded in strict dependency order:
 | 5 | `http` | HTTP request/response types |
 | 6 | `resource` | Static resource management |
 | 7 | `exception` | Error handling framework |
-| 8 | `registry` | Key-value registry (configuration storage) |
-| 9 | `log` | Event logging |
-| 10 | `api` | API dispatcher (`api.run()`) |
-| 11 | `replication` | Data replication support |
-| 12 | `daemon` | Daemon/background process functions |
-| 13 | `session` | Session management |
-| 14 | `current` | Current session context (user, scope, locale) |
-| 15 | `workflow` | State machine engine (entities, classes, states, methods, events) |
-| 16 | `kladr` | Russian address classifier (KLADR) |
-| 17 | `file` | File storage |
-| 18 | `entity` | Complete entity system (object, reference, document, message, job) |
-| 19 | `notice` | Notices |
-| 20 | `comment` | Comments |
-| 21 | `notification` | Push/email notifications |
-| 22 | `verification` | Verification codes (email, phone) |
-| 23 | `observer` | Observer pattern for event propagation |
-| 24 | `report` | Report definition and generation framework |
-| 25 | `reports` | Pre-built report definitions |
+| 8 | `error` | Locale-aware error catalog (ERR-GGG-CCC codes, 6 languages) |
+| 9 | `registry` | Key-value registry (configuration storage) |
+| 10 | `log` | Event logging |
+| 11 | `api` | API dispatcher (`api.run()`) |
+| 12 | `replication` | Data replication support |
+| 13 | `daemon` | Daemon/background process functions |
+| 14 | `session` | Session management |
+| 15 | `current` | Current session context (user, scope, locale) |
+| 16 | `workflow` | State machine engine (entities, classes, states, methods, events) |
+| 17 | `kladr` | Russian address classifier (KLADR) |
+| 18 | `file` | File storage |
+| 19 | `entity` | Complete entity system (object, reference, document, message, job) |
+| 20 | `notice` | Notices |
+| 21 | `comment` | Comments |
+| 22 | `notification` | Push/email notifications |
+| 23 | `verification` | Verification codes (email, phone) |
+| 24 | `observer` | Observer pattern for event propagation |
+| 25 | `report` | Report definition and generation framework |
+| 26 | `reports` | Pre-built report definitions |
 
 ## Server Application
 

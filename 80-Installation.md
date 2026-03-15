@@ -56,7 +56,7 @@ db/
     database.psql     ← Create empty database only
     api.psql          ← Drop/recreate api schema only
     platform/         ← Framework code (DO NOT EDIT)
-      create.psql     ← Loads all 25 modules in order
+      create.psql     ← Loads all 26 modules in order
       update.psql     ← Re-applies updateable files only
       patch.psql      ← Applies table patches then update
     configuration/    ← Application-specific code (EDIT HERE)
@@ -122,7 +122,7 @@ install.psql
   → .env.psql              (set passwords, secrets)
   → DROP/CREATE DATABASE
   → CREATE SCHEMAS (db, kernel, api, rest, oauth2, daemon, http, registry, replication, report)
-  → platform/create.psql   (25 modules in strict order)
+  → platform/create.psql   (26 modules in strict order)
   → configuration/create.psql (application-specific)
   → .env.psql              (re-apply settings)
 ```

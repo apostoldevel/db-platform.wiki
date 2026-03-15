@@ -117,6 +117,34 @@ Key characteristics:
 - **`SET search_path = kernel, pg_temp`** -- ensures consistent name resolution regardless of the calling session's `search_path`. The `pg_temp` is included for security (prevents temp schema hijacking).
 - **`CREATE OR REPLACE`** -- all functions are idempotent and can be safely re-run during `--update`.
 
+## Function Volatility Markers
+
+Pure-read SQL functions (single `SELECT`, no side effects) should be marked with PostgreSQL volatility and strictness hints:
+
+| Marker | When to Use | Example |
+|--------|-------------|---------|
+| `STABLE STRICT` | Pure SELECT, no DEFAULT parameters | `GetUser(pLogin text)`, `GetObjectState(pId uuid)` |
+| `STABLE` | Pure SELECT, has DEFAULT parameters | `GetReference(pCode text, pEntity text DEFAULT null)` |
+| `IMMUTABLE` | Result depends only on arguments, never changes | `null_uuid()`, `IntToStr(pValue, pFormat)` |
+
+**Rules:**
+- `STRICT` means the function returns NULL immediately if any argument is NULL. Do **not** use STRICT on functions with DEFAULT parameters -- it would prevent defaults from being applied.
+- `STABLE` tells the planner the function returns the same result for the same arguments within a single statement, enabling query optimization.
+- Place the marker on the `$$ LANGUAGE sql` line, before `SECURITY DEFINER`:
+
+```sql
+CREATE OR REPLACE FUNCTION GetUser (
+  pLogin    text
+) RETURNS   uuid
+AS $$
+  SELECT id FROM db.user WHERE username = pLogin;
+$$ LANGUAGE sql STABLE STRICT
+   SECURITY DEFINER
+   SET search_path = kernel, pg_temp;
+```
+
+- Functions that perform INSERT/UPDATE/DELETE (e.g., `ClearMethodStack`) must **not** be marked STABLE.
+
 ## Schema Placement Rules
 
 Functions are distributed across schemas based on their role:
@@ -149,6 +177,7 @@ Common `api` function patterns:
 | `api.set_*(...)` | Upsert | If id is NULL, calls `api.add_*`; else calls `api.update_*` |
 | `api.get_*(pId)` | Get by ID | Queries api view with access check |
 | `api.list_*(pSearch, pFilter, pLimit, pOffSet, pOrderBy)` | List with pagination | Calls `api.sql()` for dynamic query generation |
+| `api.count_*(pSearch, pFilter)` | Count matching rows | Calls `api.sql()` with `'["count(id)"]'` fields |
 | `api.delete_*(pId)` | Delete | Calls `kernel.Delete*` or executes state change |
 
 ### `rest` Schema -- REST Dispatchers
@@ -166,6 +195,13 @@ DECLARE
   arKeys    text[];
 BEGIN
   CASE lower(pPath)
+  WHEN '/entity/count' THEN
+
+    FOR r IN SELECT * FROM api.count_entity(pPayload->'search', pPayload->'filter') AS count
+    LOOP
+      RETURN NEXT row_to_json(r);
+    END LOOP;
+
   WHEN '/entity/get' THEN
 
     FOR r IN SELECT * FROM api.get_entity(pPayload->>'id')

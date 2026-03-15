@@ -102,6 +102,12 @@ SELECT RegGetValueString(
 );
 ```
 
+### `error` -- Error Catalog (since v1.2.0)
+
+The `error` module provides a centralized, locale-aware error catalog. Every platform error code (`ERR-GGG-CCC` format) is registered in `db.error_catalog` with translations for six locales (en, ru, de, fr, it, es), an HTTP status code group, severity level, and functional category. The `exception` module reads this catalog to produce localized error responses via `GetExceptionStr()`.
+
+Tables: `db.error_catalog`, `db.error_catalog_text`. Functions: `RegisterError()`, `GetErrorCatalogMessage()`, and 5 more CRUD functions. REST route: `/error/*` (get, code, list, count, set).
+
 ### `replication` -- Data Synchronization
 
 The `replication` schema supports multi-instance data synchronization. It logs INSERT/UPDATE/DELETE operations on configured tables, provides a relay queue for applying changes on remote instances, and supports bidirectional sync with source tracking.
@@ -151,7 +157,7 @@ sql/
 
 ### Platform Layer (`sql/platform/`)
 
-The platform is a standalone framework (the [apostoldevel/db-platform](https://github.com/apostoldevel/db-platform) repository). It contains 25 modules loaded in strict dependency order, providing authentication, sessions, workflow engine, entity system, notifications, and more. **Platform code should never be modified directly** -- it is maintained as a separate repository.
+The platform is a standalone framework (the [apostoldevel/db-platform](https://github.com/apostoldevel/db-platform) repository). It contains 26 modules loaded in strict dependency order, providing authentication, sessions, workflow engine, entity system, notifications, and more. **Platform code should never be modified directly** -- it is maintained as a separate repository.
 
 ### Configuration Layer (`sql/configuration/`)
 

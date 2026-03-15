@@ -16,16 +16,21 @@
 ## Error Codes
 
 * Any endpoint may return an error.
+* Errors use structured codes in `ERR-GGG-CCC` format (e.g., `ERR-401-001`, `ERR-400-042`) where `GGG` is the HTTP status group and `CCC` is a unique sequence within that group.
+* The `error` field is always present in error responses (since v1.2.0).
 
 **Example response:**
 ```json
 {
   "error": {
-    "code": 404,
-    "message": "Not Found"
+    "code": 400,
+    "error": "ERR-400-001",
+    "message": "Object not found."
   }
 }
 ```
+
+The `error` field contains the machine-readable error code. The `message` field contains the localized human-readable description (language depends on the session locale). See [Error Codes Reference](../docs/error-codes.md) for the full catalog of 80 platform error codes.
 
 ## Endpoint Details
 
