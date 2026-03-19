@@ -161,7 +161,7 @@ The platform is a standalone framework (the [apostoldevel/db-platform](https://g
 
 ### Configuration Layer (`sql/configuration/`)
 
-The configuration layer contains all application-specific code. The `\set dbname` directive in `sql/sets.psql` determines which configuration subdirectory is used (e.g., `campuscors` for the Campus CORS project). Configuration code extends the platform by:
+The configuration layer contains all application-specific code. The `\set dbname` directive in `sql/sets.psql` determines which configuration subdirectory is used (e.g., `example` for the Project Example project). Configuration code extends the platform by:
 
 - Overriding `Do*` hook functions (e.g., `DoLogin`, `DoCreateArea`)
 - Registering new entity classes (client, station, subscription, payment, etc.)

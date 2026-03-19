@@ -12,7 +12,7 @@ The relationship is:
 sql/
   platform/          <-- Framework layer (DO NOT edit)
   configuration/
-    campuscors/      <-- Your application layer (edit here)
+    example/      <-- Your application layer (edit here)
 ```
 
 When the database is installed or updated, Platform files execute first, then Configuration files. This means your Configuration can rely on all Platform tables, functions, views, and types being available.
@@ -25,7 +25,7 @@ The file `sql/sets.psql` contains a `\set dbname` directive that determines whic
 \encoding UTF8
 
 -- Database name:
-\set dbname campuscors
+\set dbname example
 
 -- Environment variables:
 \ir .env.psql
@@ -137,10 +137,6 @@ configuration/myproject/
     update.psql
 
   observer/             -- Observer pattern configuration
-    create.psql
-    update.psql
-
-  ntrip/                -- Domain-specific modules (optional)
     create.psql
     update.psql
 
@@ -285,7 +281,7 @@ This signs in as admin, runs `InitConfiguration()` (defined in your Configuratio
 
 ## How InitConfiguration() Chains Everything Together
 
-The `InitConfiguration()` function in your Configuration's `init.sql` is the central orchestrator for seed data. Here is the pattern from Campus CORS:
+The `InitConfiguration()` function in your Configuration's `init.sql` is the central orchestrator for seed data. Here is the pattern from Project Example:
 
 ```sql
 CREATE OR REPLACE FUNCTION InitConfiguration()

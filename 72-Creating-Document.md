@@ -80,25 +80,6 @@ CREATE TRIGGER t_sensor_update
   EXECUTE PROCEDURE db.ft_sensor_update();
 ```
 
-## Real-World Example: Station (from Campus CORS)
-
-The `station` entity extends `device` which extends `document`. Its table:
-
-```sql
-CREATE TABLE db.station (
-    id              uuid PRIMARY KEY,
-    device          uuid NOT NULL REFERENCES db.device(id) ON DELETE CASCADE,
-    navigation      uuid NOT NULL REFERENCES db.navigation(id) ON DELETE RESTRICT,
-    network         uuid NOT NULL REFERENCES db.network(id) ON DELETE RESTRICT,
-    country         uuid NOT NULL REFERENCES db.country(id) ON DELETE RESTRICT,
-    region          uuid NOT NULL REFERENCES db.region(id) ON DELETE RESTRICT,
-    format          uuid NOT NULL REFERENCES db.format(id) ON DELETE RESTRICT,
-    mountpoint      text NOT NULL,
-    -- ... more columns ...
-);
-```
-
-Note that `station` references `device` (not `document` directly) because it is a sub-class of device. The FK chain is: `station.device -> device.document -> document.id -> object.id`.
 
 ## CreateDocument -- The Parent Factory
 
@@ -275,7 +256,7 @@ PERFORM ChangeDocumentArea(uDocumentId, uNewAreaId);
 
 ## Sub-Classing Documents
 
-You can create entity hierarchies beyond the two-level pattern. For example, in Campus CORS:
+You can create entity hierarchies beyond the two-level pattern. For example, in Project Example:
 
 ```
 document (abstract, Platform)
@@ -285,7 +266,6 @@ document (abstract, Platform)
   -> client (concrete, Configuration)
        -> employee (concrete, Configuration)
        -> customer (concrete, Configuration)
-       -> partner (concrete, Configuration)
 ```
 
 When creating a sub-class:
@@ -293,7 +273,7 @@ When creating a sub-class:
 2. Your `CreateEntity*` function gets the parent entity rather than creating a new one
 3. Your `CreateClass*` function creates the class under the parent class
 
-Example from Campus CORS -- Station is a sub-class of Device:
+Example from Project Example -- Station is a sub-class of Device:
 
 ```sql
 CREATE OR REPLACE FUNCTION CreateEntityStation (

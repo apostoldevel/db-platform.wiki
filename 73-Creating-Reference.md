@@ -13,7 +13,7 @@ Use a Reference entity when the data:
 - Changes infrequently (lookup tables, catalogs)
 - Does not need complex lifecycle management
 
-Examples from Campus CORS: Region, Currency, Country, Category, Format, Navigation, Model, Measure, Service.
+Examples from Project Example: Region, Currency, Country, Category, Format, Navigation, Model, Measure, Service.
 
 ## Table Pattern for References
 
@@ -95,7 +95,7 @@ Parameters:
 3. Inserts into `db.reference_text` with localized name/description
 4. Returns the object UUID
 
-## Complete Routine.sql Example (from Campus CORS Region)
+## Complete Routine.sql Example (from Project Example Region)
 
 ```sql
 --------------------------------------------------------------------------------
@@ -355,7 +355,7 @@ $$ LANGUAGE plpgsql
 
 ## Seeding Reference Data
 
-Reference data is typically seeded in a dedicated `Init*` function called from `InitConfiguration()`. Here is the pattern from Campus CORS:
+Reference data is typically seeded in a dedicated `Init*` function called from `InitConfiguration()`. Here is the pattern from Project Example:
 
 ```sql
 CREATE OR REPLACE FUNCTION InitRegion()

@@ -75,7 +75,7 @@ A **transition** defines: when in state X and method Y is executed, move to stat
 
 ## Writing Custom Methods
 
-Instead of `AddDefaultMethods(pClass)`, write your own `Add<Entity>Methods` function. Here is the Station entity from Campus CORS as a real example:
+Instead of `AddDefaultMethods(pClass)`, write your own `Add<Entity>Methods` function. Here is the Station entity from Project Example as a real example:
 
 ```sql
 CREATE OR REPLACE FUNCTION AddStationMethods (

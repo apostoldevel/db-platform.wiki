@@ -12,7 +12,7 @@ Each project is assembled as a unique server solution from a set of ready-made m
 
 The **Auth Server** is developed based on the **OAuth 2.0** specification [RFC 6749](https://tools.ietf.org/html/rfc6749) and the **OpenID Connect** extension.
 
-The Auth Server simplifies user access to applications by allowing the use of existing social network accounts or, for example, a Google account or an ESIA (Russian Government Services) account.
+The Auth Server simplifies user access to applications by allowing the use of existing social accounts or, for example, a Google account or an ESIA (Russian Government Services) account.
 
 [Detailed documentation is available at this link.](https://github.com/apostoldevel/module-AuthServer)
 

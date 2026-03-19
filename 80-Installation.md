@@ -156,7 +156,7 @@ patch.psql
 Key settings:
 
 ```sql
-\set dbname campuscors      -- Database name (selects configuration directory)
+\set dbname example      -- Database name (selects configuration directory)
 \set encoding 'UTF-8'       -- Database encoding
 ```
 
