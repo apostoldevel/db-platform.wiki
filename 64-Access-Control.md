@@ -202,6 +202,58 @@ POST /api/v1/object/access/set    -- Set AOU for an object+user
 POST /api/v1/object/access/decode -- Decode access as boolean fields
 ```
 
+### How AOU reaches ordinary queries: Access views and `api.sql()`
+
+`CheckObjectAccess` answers for one object. Lists need a set, and that is what an
+`Access{Entity}` view is: a single column of object ids the current user may read.
+
+```sql
+CREATE OR REPLACE VIEW AccessSensor
+AS
+WITH _membergroup AS (
+  SELECT current_userid() AS userid UNION SELECT userid FROM db.member_group WHERE member = current_userid()
+) SELECT object
+    FROM db.aou t INNER JOIN _membergroup m ON t.userid = m.userid
+   WHERE t.entity = GetEntity('sensor')
+   GROUP BY object
+  HAVING (bit_or(t.allow) & ~bit_or(t.deny)) & B'100' = B'100';
+```
+
+`bit_or(allow) & ~bit_or(deny)` is the same effective-mask formula used by
+`aou(pUserId)`: the user's own entry unioned with the entries of every group they
+belong to, so a deny in one group overrides an allow in another. The entity
+filter uses the denormalised `db.aou.entity` column, indexed by
+`db.aou (entity, userid, mask)`.
+
+**The view is not joined into `Object{Entity}`.** The join is added at runtime by
+`api.sql()` (`api/api.sql`), and only when it is needed:
+
+```sql
+  IF pScheme = 'kernel' AND GetAccessMode() THEN
+    -- look for a view named replace(lower(pTable),'object','access') in schema kernel
+    -- and, if found:
+    vJoin := format('INNER JOIN %s.%s aou ON t.id = aou.object', pScheme, vTable);
+    PERFORM set_config('enable_nestloop', 'off', true);
+  END IF;
+```
+
+So an entity's `api.count_*` / `api.list_*` must call
+`api.sql('kernel', 'Object{Entity}', …)`. Calling `api.sql('api', '{entity}', …)`
+returns rows with **no access filtering at all** and raises nothing.
+
+`GetAccessMode()` defaults to true and is set on sign-in as
+`SetAccessMode(NOT IsUserRole(GetGroup('administrator'), uUserId))` -- so
+administrators pay nothing for a check that could not exclude anything. Note that
+`SignIn` and `SessionIn` set it; `SubstituteUser` does not.
+
+Reads by id take the other path: `api.{entity}` is defined as
+`SELECT t.* FROM Object{Entity} t INNER JOIN Access{Entity} a ON t.id = a.object`,
+so `api.get_{entity}` is already filtered and needs no `CheckObjectAccess`.
+
+See [RLS.md](../RLS.md) for the full model, the four pieces every entity needs,
+and the migration path for projects still carrying the older shape where
+`Object{Class}` joined `Access{Class}` directly.
+
 ## How the Three Layers Interact
 
 When a user performs an operation on an object, the system checks all three layers in sequence:
@@ -257,7 +309,16 @@ Documents have an additional access dimension: the **area**. Each document belon
 1. Each user's profile includes an `area` field (set via `SetSessionArea`)
 2. Documents have an `area` column that determines their organizational scope
 3. The `DocumentAreaTree` view uses a recursive CTE to expand the area hierarchy
-4. The `AccessDocument` view intersects AOU permissions with area membership
+4. `ObjectDocument` -- and every `Object{Entity}` built on a document --
+   `INNER JOIN`s `DocumentAreaTree` on `d.area`, which is where the area gate is
+   actually applied
+
+Area is an **independent** gate, not part of AOU. `AccessDocument` intersects AOU
+permissions with `scope`, never with area; the area filter lives in the
+`Object{Entity}` views. A document is visible only when all three gates pass:
+AOU/AOM permission, area membership, and `db.object.scope = current_scope()`.
+Granting AOU on a document in an area the user cannot see changes nothing, and
+vice versa.
 
 ### Area Hierarchy
 

@@ -145,7 +145,8 @@ GRANT SELECT ON Sensor TO administrator;
 
 ### View 2: `AccessSensor` -- Access-filtered list of IDs
 
-Used by the API layer to filter objects the current user can read.
+Answers one question: **which object ids may the current user read?** It returns
+a single column, `object`, and nothing else.
 
 ```sql
 --------------------------------------------------------------------------------
@@ -157,13 +158,28 @@ AS
 WITH _membergroup AS (
   SELECT current_userid() AS userid UNION SELECT userid FROM db.member_group WHERE member = current_userid()
 ) SELECT object
-    FROM db.sensor t INNER JOIN db.aou         a ON a.object = t.id
-                     INNER JOIN _membergroup   m ON a.userid = m.userid
-   WHERE a.mask = B'100'
-   GROUP BY object;
+    FROM db.aou t INNER JOIN _membergroup m ON t.userid = m.userid
+   WHERE t.entity = GetEntity('sensor')
+   GROUP BY object
+  HAVING (bit_or(t.allow) & ~bit_or(t.deny)) & B'100' = B'100';
 
 GRANT SELECT ON AccessSensor TO administrator;
 ```
+
+Three details are load-bearing -- copy them exactly:
+
+- **Filter on `db.aou.entity`, not by joining the entity table.** That column is
+  denormalised precisely for this, and indexed by `db.aou (entity, userid, mask)`.
+- **Aggregate the mask, do not test it per row.** `bit_or(allow) & ~bit_or(deny)`
+  unions the user's own entry with those of every group they belong to, so a deny
+  in one group overrides an allow in another.
+- **Test the bit, never compare the mask.** `& B'100' = B'100'` passes everyone
+  who may read. `WHERE a.mask = B'100'` is a different, wrong condition: it
+  excludes every user whose mask is wider -- including the **owner**, whose
+  `B'111'` row is inserted automatically by `t_object_after_insert`.
+
+Note what this view is *not* used for: it is **never** joined into
+`ObjectSensor`. See View 3 and the `api.sensor` section below.
 
 ### View 3: `ObjectSensor` -- Full object view with all metadata
 
@@ -346,7 +362,7 @@ The API layer provides the public-facing functions. It follows a strict pattern:
 
 CREATE OR REPLACE VIEW api.sensor
 AS
-  SELECT * FROM ObjectSensor;
+  SELECT t.* FROM ObjectSensor t INNER JOIN AccessSensor a ON t.id = a.object;
 
 GRANT SELECT ON api.sensor TO administrator;
 
@@ -437,7 +453,7 @@ CREATE OR REPLACE FUNCTION api.get_sensor (
   pId        uuid
 ) RETURNS    SETOF api.sensor
 AS $$
-  SELECT * FROM api.sensor WHERE id = pId AND CheckObjectAccess(id, B'100')
+  SELECT * FROM api.sensor WHERE id = pId
 $$ LANGUAGE SQL
    SECURITY DEFINER
    SET search_path = kernel, pg_temp;
@@ -452,7 +468,7 @@ CREATE OR REPLACE FUNCTION api.count_sensor (
 ) RETURNS   SETOF bigint
 AS $$
 BEGIN
-  RETURN QUERY EXECUTE api.sql('api', 'sensor', pSearch, pFilter, 0, null, '{}'::jsonb, '["count(id)"]'::jsonb);
+  RETURN QUERY EXECUTE api.sql('kernel', 'ObjectSensor', pSearch, pFilter, 0, null, '{}'::jsonb, '["count(id)"]'::jsonb);
 END;
 $$ LANGUAGE plpgsql
    SECURITY DEFINER
@@ -471,7 +487,7 @@ CREATE OR REPLACE FUNCTION api.list_sensor (
 ) RETURNS   SETOF api.sensor
 AS $$
 BEGIN
-  RETURN QUERY EXECUTE api.sql('api', 'sensor', pSearch, pFilter, pLimit, pOffSet, pOrderBy);
+  RETURN QUERY EXECUTE api.sql('kernel', 'ObjectSensor', pSearch, pFilter, pLimit, pOffSet, pOrderBy);
 END;
 $$ LANGUAGE plpgsql
    SECURITY DEFINER
@@ -482,9 +498,42 @@ The 6 API functions follow a strict naming convention:
 - `api.add_<entity>` -- creates a new record, returns UUID
 - `api.update_<entity>` -- updates an existing record, returns void
 - `api.set_<entity>` -- upsert (add if id is NULL, update otherwise), returns SETOF api.entity
-- `api.get_<entity>` -- returns one record by ID with access check
+- `api.get_<entity>` -- returns one record by ID
 - `api.count_<entity>` -- returns count with search/filter support
 - `api.list_<entity>` -- returns list with search/filter/pagination
+
+### Where row-level access actually happens
+
+Two different paths, and neither of them lives in `ObjectSensor`:
+
+- **By id** (`api.get_sensor`) reads the `api.sensor` view, which carries the
+  static `INNER JOIN AccessSensor`. Nothing else is needed -- do **not** add
+  `CheckObjectAccess(id, B'100')` to the `WHERE` clause: the join already did it,
+  and `CheckObjectAccess` costs one `aou()` call per row.
+- **By list** (`api.count_sensor`, `api.list_sensor`) goes through
+  `api.sql('kernel', 'ObjectSensor', …)`. When the scheme is `kernel` **and** the
+  session is not an administrator, `api.sql()` looks for a view named
+  `replace(lower('ObjectSensor'),'object','access')` -- that is, `accesssensor` --
+  in schema `kernel`, and appends `INNER JOIN kernel.accesssensor aou ON t.id = aou.object`
+  to the generated statement. An administrator gets no join at all: access is
+  total by definition, so the check could only cost time.
+
+Passing `'api'` and `'sensor'` instead is the classic mistake. It works, it
+returns rows, and it applies **no access filtering whatsoever** -- the scheme is
+not `kernel`, so the join is never appended and no error is raised. Verify the
+generated statement rather than trusting inspection:
+
+```sql
+SELECT api.sql('kernel','ObjectSensor', null, null, 5);
+-- administrator → FROM kernel.ObjectSensor t
+-- anyone else   → FROM kernel.ObjectSensor t INNER JOIN kernel.accesssensor aou ON t.id = aou.object
+```
+
+Lists that are not entity objects -- histories, logs, link tables, dashboards --
+have no `Access*` view and stay on `api.sql('api', '<name>', …)`.
+
+Full model, including the migration path for projects still on the older
+"`Object{Class}` joins `Access{Class}`" shape: [RLS.md](../RLS.md).
 
 ## Step 6: Write rest.sql (REST Dispatcher)
 

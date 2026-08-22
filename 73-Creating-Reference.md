@@ -229,13 +229,25 @@ AS
 WITH _membergroup AS (
   SELECT current_userid() AS userid UNION SELECT userid FROM db.member_group WHERE member = current_userid()
 ) SELECT object
-    FROM db.region t INNER JOIN db.aou         a ON a.object = t.id
-                     INNER JOIN _membergroup   m ON a.userid = m.userid
-   WHERE a.mask = B'100'
-   GROUP BY object;
+    FROM db.aou t INNER JOIN _membergroup m ON t.userid = m.userid
+   WHERE t.entity = GetEntity('region')
+   GROUP BY object
+  HAVING (bit_or(t.allow) & ~bit_or(t.deny)) & B'100' = B'100';
 
 GRANT SELECT ON AccessRegion TO administrator;
 ```
+
+Identical in shape to the Document case -- see
+[71-Creating-Entity](71-Creating-Entity.md#view-2-accesssensor----access-filtered-list-of-ids)
+for why the mask is aggregated with `bit_or` and tested bitwise rather than
+compared. The view is **not** joined into `ObjectRegion`; `api.region` carries a
+static join for reads by id, and `api.count_region` / `api.list_region` go
+through `api.sql('kernel', 'ObjectRegion', …)`, which appends the join at runtime
+for everyone except administrators.
+
+The scope boundary for references lives in `ObjectRegion`, not here: that view
+joins `db.reference r … AND r.scope = current_scope()`. Access and scope are two
+independent gates.
 
 ### View 3: `ObjectRegion` (Full metadata)
 
